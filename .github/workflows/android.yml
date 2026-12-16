@@ -27,20 +27,20 @@ jobs:
 
       - name: Extrair projeto
         run: |
-          unzip -q Ryo_Manga_Reader_CORRIGIDO.zip -d extracted
+          unzip -q Ryo_Manga_Reader_PARA_GERAR_APK_PELO_CELULAR.zip -d extracted
           PROJECT_DIR=$(find extracted -type f \( -name settings.gradle -o -name settings.gradle.kts \) -printf '%h\n' | head -n 1)
           test -n "$PROJECT_DIR"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
-      - name: Configurar Java e Kotlin 17
+      - name: Corrigir Java e Kotlin
         run: |
           python3 -c "from pathlib import Path; p=Path('$PROJECT_DIR/app/build.gradle'); s=p.read_text(); s=s.replace('compileSdk 35', '''compileSdk 35
-              
+
               compileOptions {
                   sourceCompatibility JavaVersion.VERSION_17
                   targetCompatibility JavaVersion.VERSION_17
               }
-              
+
               kotlinOptions {
                   jvmTarget = '17'
               }'''); p.write_text(s)"
